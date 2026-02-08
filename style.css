@@ -1,0 +1,46 @@
+* { box-sizing: border-box; font-family: 'Arial Black', sans-serif; }
+
+body { 
+    margin: 0; 
+    background: url('./bebidas.png') center/cover fixed no-repeat;
+    min-height: 100vh;
+}
+
+.app-wrapper { max-width: 600px; margin: 15px auto; padding: 10px; }
+
+.main-header h1 { text-align: center; color: #fff; text-shadow: 2px 2px 8px #000; }
+
+.tabs-mobile { display: flex; gap: 8px; margin-bottom: 15px; }
+.tabs-mobile button { 
+    flex: 1; padding: 15px 5px; border: none; border-radius: 10px; 
+    font-weight: bold; background: #222; color: #fff; cursor: pointer;
+    box-shadow: 0 4px #000;
+}
+.tabs-mobile button.active { background: #ffc107; color: #000; box-shadow: 0 4px #b08d00; }
+
+.content-card { background: rgba(255, 255, 255, 0.96); border-radius: 15px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+
+input, select { width: 100%; padding: 12px; margin-bottom: 8px; border: 2px solid #000; border-radius: 8px; font-size: 16px; font-weight: bold; }
+
+.row { display: flex; gap: 5px; }
+
+.btn-success { background: #28a745; color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer; }
+.btn-primary { background: #007bff; color: white; padding: 18px; width: 100%; font-size: 18px; margin-top: 10px; box-shadow: 0 5px #0044cc; }
+.btn-danger { background: #dc3545; color: white; padding: 15px; width: 100%; margin-top: 5px; box-shadow: 0 5px #a71d2a; }
+
+/* AJUSTE BOTÃO ESTOQUE */
+.btn-save-estoque { background: #222; color: #ffc107; padding: 15px; width: 100%; border: 2px solid #ffc107; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.btn-save-estoque:hover { background: #ffc107; color: #000; }
+
+.header-historico { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.btn-danger-small { background: #721c24; color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+th { background: #000; color: #fff; padding: 8px; }
+td { padding: 8px; border-bottom: 1px solid #ddd; text-align: center; }
+
+.print-only { display: none; }
+@media print {
+    .no-print { display: none !important; }
+    .print-only { display: block !important; background: #fff; padding: 10px; }
+}

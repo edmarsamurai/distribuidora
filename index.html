@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Distribuidora Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="no-print app-wrapper">
+    <header class="main-header">
+        <h1>📦 Pedido #<span id="displayNumPedido">1</span></h1>
+    </header>
+
+    <nav class="tabs-mobile">
+        <button onclick="switchTab('tab-venda')" id="btn-venda" class="active">🛒 VENDA</button>
+        <button onclick="switchTab('tab-estoque')" id="btn-estoque">📦 ESTOQUE</button>
+        <button onclick="switchTab('tab-historico')" id="btn-historico">📜 HISTÓRICO</button>
+    </nav>
+
+    <main class="content-card">
+        <div id="tab-venda" class="tab-content">
+            <div class="input-group">
+                <input type="text" id="nomeCliente" placeholder="👤 Nome do Cliente">
+                <input type="tel" id="telCliente" placeholder="📱 WhatsApp (ex: 43999999999)">
+                <input type="text" id="enderecoCliente" placeholder="🏠 Rua e Número">
+                <div class="row">
+                    <input type="text" id="bairro" placeholder="📍 Bairro">
+                    <input type="text" id="cidade" placeholder="🏙️ Cidade">
+                    <input type="text" id="estado" placeholder="UF" maxlength="2">
+                </div>
+            </div>
+
+            <div class="product-selection">
+                <select id="selectProduto"></select>
+                <div class="qty-add">
+                    <input type="number" id="qtdProduto" value="1" min="1">
+                    <button class="btn-success" onclick="adicionarItem()">➕ ADD</button>
+                </div>
+            </div>
+
+            <table id="tabelaVendaAtual">
+                <thead><tr><th>Qtd</th><th>Item</th><th>Total</th></tr></thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="footer-actions">
+                <button class="btn-primary" onclick="finalizarEVender()">🖨️ FINALIZAR E IMPRIMIR</button>
+                <button class="btn-danger" onclick="limparTudo()">🗑️ CANCELAR PEDIDO</button>
+            </div>
+        </div>
+
+        <div id="tab-estoque" class="tab-content" style="display:none;">
+            <h3>📦 Gestão de Estoque</h3>
+            <div class="input-group">
+                <input type="text" id="cadCodigo" placeholder="Cód">
+                <input type="text" id="cadNome" placeholder="Produto">
+                <input type="number" id="cadPreco" placeholder="Preço R$">
+                <input type="number" id="cadEstoque" placeholder="Qtd">
+                <button class="btn-save-estoque" onclick="cadastrarProduto()">💾 SALVAR NO ESTOQUE</button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Cód</th><th>Nome</th><th>Est.</th><th>Ações</th></tr></thead>
+                    <tbody id="corpoEstoque"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-historico" class="tab-content" style="display:none;">
+            <div class="header-historico">
+                <h3>📜 Pedidos</h3>
+                <button class="btn-danger-small" onclick="limparHistoricoCompleto()">Limpar Tudo</button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>#</th><th>Cliente</th><th>Total</th><th>Ações</th></tr></thead>
+                    <tbody id="corpoHistorico"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="recibo" class="print-only">
+    <h2>DISTRIBUIDORA DE BEBIDAS</h2>
+    <p><strong>PEDIDO: #<span id="numPedido">1</span></strong> - <span id="dataRecibo"></span></p>
+    <hr>
+    <p><strong>CLIENTE:</strong> <span id="resCliente"></span> | <strong>ZAP:</strong> <span id="resTel"></span></p>
+    <p><strong>END:</strong> <span id="resRua"></span></p>
+    <p><strong>LOCAL:</strong> <span id="resLocal"></span></p>
+    <hr>
+    <table id="tabelaItensRecibo">
+        <thead><tr><th>QTD</th><th>DESCRIÇÃO</th><th>TOTAL</th></tr></thead>
+        <tbody></tbody>
+    </table>
+    <hr>
+    <h3 style="text-align:right">TOTAL: R$ <span id="valorTotal">0.00</span></h3>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
